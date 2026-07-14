@@ -1,0 +1,405 @@
+/* ==========================================================================
+   1. Reset & Global Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    /* Offset padding to prevent navigation bar overlap */
+    padding-top: 45px;
+    background-color: #ffffff;
+}
+
+span {
+    color: #0071e3;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   2. Header & Navigation Component
+   ========================================================================== */
+.container {
+    background-color: #f5f5f7;
+}
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid #ddd;
+}
+
+.nav ul {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav ul li {
+    cursor: pointer;
+    font-size: 12px;
+    color: #1d1d1f;
+    opacity: 0.8;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.nav ul li:hover {
+    color: #0071e3;
+    opacity: 1;
+}
+
+.nav img {
+    width: 16px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav i {
+    font-size: 14px;
+}
+
+/* Banner Promotional Offer */
+.offer {
+    position: sticky;
+    top: 45px;
+    background: #f5f5f7;
+    padding: 12px 20px;
+    text-align: center;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.offer p {
+    color: #1d1d1f;
+    font-size: 12px;
+    letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   3. Main Content Sections (Hero Areas)
+   ========================================================================== */
+.related,
+.main,
+.two {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.main {
+    background: linear-gradient(to bottom, #d6eaf7, #eef7fc, #ffffff);
+}
+
+.two {
+    background: linear-gradient(to bottom, #92c6e9, #eef7fc, #ffffff);
+}
+
+.related img,
+.main img,
+.two img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    overflow: hidden;
+}
+
+.hero-img {
+    margin-bottom: 80px;
+}
+
+/* Typography styles inside hero elements */
+h2 {
+    font-size: 56px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: #1d1d1f;
+    padding-top: 55px;
+}
+
+#latest {
+    font-size: 24px;
+    margin-top: 6px;
+    color: #1d1d1f;
+}
+
+#rare,
+.rare-text {
+    font-size: 24px;
+    margin-top: 6px;
+    color: #1d1d1f;
+}
+
+/* Base interactive buttons */
+.btn {
+    padding-top: 16px;
+    margin-bottom: 40px;
+}
+
+button {
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+#btn1,
+#btn3 {
+    height: 36px;
+    width: 110px;
+    border-radius: 30px;
+    background-color: #0071e3;
+    color: white;
+    font-weight: 400;
+    font-size: 14px;
+    border: none;
+    margin-right: 12px;
+}
+
+#btn2,
+#btn4,
+#btn5,
+#btn6 {
+    height: 36px;
+    width: 110px;
+    border-radius: 30px;
+    border: 1px solid #0071e3;
+    color: #0071e3;
+    background-color: transparent;
+    font-weight: 400;
+    font-size: 14px;
+}
+
+#btn2:hover,
+#btn4:hover,
+#btn5:hover,
+#btn6:hover {
+    background-color: #0071e3;
+    color: white;
+    opacity: 1;
+}
+
+/* ==========================================================================
+   4. Split Cards Layout (Grid area)
+   ========================================================================== */
+.serious {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 12px;
+    padding: 0 12px;
+    width: 100%;
+}
+
+.card {
+    position: relative;
+    width: 50%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+    color: white;
+    text-align: center;
+}
+
+.overlay h2 {
+    margin: 0 0 4px;
+    font-size: 40px;
+    font-weight: 600;
+    padding-top: 0;
+    color: inherit;
+}
+
+.card.right .overlay h2,
+.card.right .overlay .rare {
+    color: #1d1d1f;
+}
+
+.rare {
+    margin-bottom: 15px;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-learn,
+.btn-buy {
+    height: 36px;
+    width: 100px;
+    border-radius: 30px;
+    border: none;
+    color: white;
+    background-color: #0071e3;
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.btn-learn:hover,
+.btn-buy:hover {
+    background-color: #005bb5;
+    color: white;
+}
+
+/* ==========================================================================
+   5. Footer Structure & Typography
+   ========================================================================== */
+.apple-footer {
+    background-color: #f5f5f7;
+    color: #86868b;
+    font-size: 12px;
+    line-height: 1.33337;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    padding: 0 22px;
+    max-width: 1024px;
+    margin: 0 auto;
+}
+
+/* Footer Disclaimers */
+.last {
+    color: #86868b;
+    padding: 20px 0;
+    border-bottom: 1px solid #d2d2d7;
+}
+
+.last p {
+    padding: 0;
+    margin-bottom: 12px;
+}
+
+/* Directory tree links */
+.footer-directory {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-top: 20px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 150px;
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin: 0 0 6px 0;
+    padding-top: 0;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 9px;
+}
+
+.footer-column ul li a,
+.footer-retailer a {
+    color: #515154;
+    text-decoration: none;
+}
+
+.footer-column ul li a:hover,
+.footer-retailer a:hover,
+.footer-legal a:hover {
+    text-decoration: underline;
+    color: #1d1d1f;
+}
+
+.footer-retailer {
+    color: #86868b;
+    padding: 15px 0;
+    margin: 0;
+    border-bottom: 1px solid #d2d2d7;
+}
+
+.footer-retailer a {
+    color: #0066cc;
+}
+
+.footer-separator {
+    border: 0;
+    border-top: 1px solid #d2d2d7;
+    margin: 0;
+    display: none;
+}
+
+/* Legal Footer & Links alignment */
+.footer-legal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0 32px 0;
+    color: #86868b;
+    flex-wrap: wrap;
+}
+
+.legal-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.legal-links a {
+    color: #515154;
+    text-decoration: none;
+    padding: 0 10px;
+    border-left: 1px solid #d2d2d7;
+}
+
+.legal-links a:first-child {
+    border-left: none;
+    padding-left: 0;
+}
+
+.legal-right a {
+    color: #515154;
+    text-decoration: none;
+}
